@@ -1,0 +1,62 @@
+# Template for houses/<house>/house.yaml — the house brief.
+# Filled from the answers to intake/questions.yaml (the question id is noted next to each field).
+# Unknown values stay null; assumptions are marked in a comment.
+
+id: null                       # <village>_<street>_<no>                  [location]
+rules: null                    # the place, a folder of rules: ro, or es/andalucia (rules/README.md)   [location]
+language: null                 # for talking to the owner and for their drawings; the fixed texts exist in en and ro
+
+goals: []                      # in priority order                        [priorities]
+notes:
+  - Plans are 2D; 3D rendering is done later with other tools.
+  - Final variants are reviewed by a licensed architect.   #             [architect_review]
+
+scenarios:
+  persons: []                  # e.g. [3, 4]                              [persons]
+  levels: []                   # ground, ground_attic, ground_upper       [levels]
+
+construction:
+  walls: null                  #                                          [walls]
+  attic: null                  # attic structure, if any                  [walls]
+  roof:
+    shape: null                #                                          [roof]
+    covering: null             #                                          [roof_covering]
+    eaves_min_m: null          #                                          [roof]
+  wall_insulation: null        #                                          [insulation]
+  windows:
+    material: null             #                                          [windows]
+    size: null
+    head_min_m: null           # top of the window above the floor
+
+finishes: null                 #                                          [finishes]
+own_resources: []              #                                          [own_resources]
+budget: null                   # rough amount and/or deadline             [budget]
+
+placement:
+  near: null                   # preferred area on the plot               [preferred_area]
+  detached: true               #                                          [detached]
+  # for each side with requirements:                                      [neighbour_distances] [driveway]
+  # <side>_distance_m: 1.0
+  # <side>_view_windows: false
+  # <side>_clear_m: 3.0
+
+entrances:
+  main: []                     #                                          [entrance]
+  terrace: null                #                                          [terrace]
+
+look:
+  front: null                  #                                          [look]
+  back: null
+
+required_spaces: []            # terrace, kitchen, technical room, extra rooms   [terrace] [kitchen] [extra_rooms]
+
+heating: null                  #                                          [heating]
+fireplace: null                #                                          [fireplace]
+parking: null                  #                                          [parking]
+accessibility: null            #                                          [accessibility]
+
+utilities:                     #                                          [utilities]
+  water: null
+  sewer: null
+  gas: null
+  electricity: null

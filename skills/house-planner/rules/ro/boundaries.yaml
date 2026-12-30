@@ -1,0 +1,16 @@
+# Romanian Civil Code (Law 287/2009) — distances to neighbours.
+# Applies unless the PUG / urbanism certificate says otherwise.
+
+source:
+  act: "Civil Code, art. 611, 612, 615, 616"
+  url: "https://www.codulcivil.ro/art-615-distanta-minima-pentru-fereastra-de-vedere/"
+  retrieved: 2026-10-14
+
+min_distance_to_boundary_m: 0.60          # art. 612 — any construction, works or planting
+window_view_parallel_min_m: 2.00          # art. 615 — view window or balcony parallel to the boundary
+window_view_oblique_min_m: 1.00           # art. 615 — works not parallel to the boundary
+# art. 616 — a "light window" (built so it prevents a view, e.g. frosted glass) has no minimum distance
+notes:
+  - The distance is measured perpendicularly from the nearest point of the works to the boundary.
+  - Neighbours can agree otherwise only by notarial deed.
+  - "art. 611 — roof water must drain onto the owner's own land (or the public road): eaves may not discharge onto the neighbour's plot. In practice a wall with ~0.8 m eaves stays ~1 m from the boundary."

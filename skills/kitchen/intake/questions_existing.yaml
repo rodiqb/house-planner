@@ -1,0 +1,104 @@
+# Questions for an existing house or flat that is measured and fitted out (skills plumbing-heating and kitchen). Fields as in questions.yaml.
+# Ask one at a time, only what the topic at hand needs; read the rest from what the owner already sent.
+
+groups:
+- id: building
+  title: The building
+  questions:
+    - id: scope
+      ask: Which part of the building is ours to plan, and what is it for (one home, two flats, how many people)?
+      why: Decides the hot water, the number of heating circuits and what is shared.
+      stored_in: DECISIONS.md
+    - id: state
+      ask: What is already done and what is not - floors, screed, plaster, pipes, windows, wiring?
+      why: What is still open can take pipes for free; what is finished should not be broken.
+      stored_in: DECISIONS.md
+    - id: sketches
+      ask: Do you have sketches, a cadastral plan or old drawings? Photos of them are enough.
+      why: The measuring sheet is drawn from them; exact outside measures check the tape.
+      stored_in: input/
+    - id: plan_or_present
+      ask: On your sketch, which walls and doors exist now and which are planned?
+      why: Sketches mix the two, and the plan has to show what will be.
+      stored_in: DECISIONS.md
+    - id: floor_height
+      ask: How many centimetres are left for the new floor, finish included? Are the heights you measured above the old floor or the finished one?
+      why: Decides the underfloor heating, drains, sills, radiators and door heights.
+      stored_in: measurements.md
+    - id: walls
+      ask: What is each inner wall made of, and where are concrete columns and beams?
+      why: Decides where pipes and ducts can pass.
+      stored_in: measurements.md
+
+- id: heating
+  title: Heating
+  questions:
+    - id: heating_kind
+      ask: Which rooms get underfloor heating and which radiators?
+      why: The two need different water temperatures.
+      stored_in: fitout/heating.md
+    - id: insulation
+      ask: What is insulated and with how much - outside walls, attic, floor, garage? Which walls cannot be, and why?
+      why: Decides the heat loss of every room.
+      stored_in: fitout/heating.md
+    - id: lived_in
+      ask: Is the house lived in all winter or only part of it?
+      why: Decides the controls, the low temperature and whether the pipes must be easy to empty.
+      stored_in: fitout/heating.md
+    - id: boiler_place
+      ask: Where does the boiler go, how wide is the way in, and where can the flue and the condensate leave?
+      why: Rules out models before their price matters.
+      stored_in: fitout/heating.md
+    - id: showers
+      ask: How many showers can run at the same time?
+      why: Decides the boiler's size, and whether it needs a tank.
+      stored_in: fitout/heating.md
+    - id: builder_materials
+      ask: Which pipes does your builder work with, and what is already in stock?
+      why: The best material is the one they join well.
+      stored_in: fitout/heating.md
+
+- id: water
+  title: Water and air
+  questions:
+    - id: supplies
+      ask: Where does the water come in (all the places), from the network or a pump, at what pressure?
+      why: The routes and the diameters start from there.
+      stored_in: fitout/water.md
+    - id: drains
+      ask: Where are the drains and the vent pipes, and with what diameters?
+      why: Bathrooms and kitchens follow the drains, not the other way round.
+      stored_in: fitout/water.md
+    - id: fan
+      ask: For a bathroom without a window - may a quiet fan run all the time, or only when needed?
+      why: Changes the fan and the sensors.
+      default: only when needed
+      stored_in: fitout/ventilation.md
+
+- id: rooms
+  title: Kitchens and bathrooms
+  questions:
+    - id: kitchen_order
+      ask: In what order do you want the units and machines along the wall? Which machines are freestanding?
+      why: The owner's way of working decides it; the drawing then checks that it fits.
+      stored_in: fitout/kitchen.md
+    - id: bathroom_fixtures
+      ask: Which fixtures, and which are already bought or tried in place?
+      why: Real sizes beat usual ones.
+      stored_in: fitout/bathrooms.md
+    - id: furniture_fixed
+      ask: Which large pieces of furniture have a fixed place, and which may move?
+      why: No floor loops under fixed units that sit on the floor; elsewhere the floor is heated everywhere.
+      stored_in: fitout/README.md
+
+- id: money
+  title: Costs
+  questions:
+    - id: shops
+      ask: Which two or three shops do you buy from?
+      why: Prices are compared there.
+      stored_in: fitout/costs.md
+    - id: labour
+      ask: Is the labour yours, a builder you already have, or to be quoted?
+      why: Decides whether saving work or material matters more.
+      stored_in: fitout/costs.md

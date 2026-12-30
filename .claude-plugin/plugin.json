@@ -1,0 +1,21 @@
+{
+  "name": "house-planner",
+  "version": "0.3.0",
+  "description": "Plan a small house, or renovate one, with floor plans at scale: new house variants on a plot, checked against the place's rules and compared by cost (Romania included as a worked example, other places looked up or asked for); heating and plumbing from your own measurements; kitchen layouts. Working sketches to take to the architect, builder and installer, not a design.",
+  "author": {
+    "name": "Rodica"
+  },
+  "license": "MIT",
+  "keywords": [
+    "floor plan",
+    "house plan",
+    "renovation",
+    "home improvement",
+    "kitchen layout",
+    "heating",
+    "radiators",
+    "underfloor heating",
+    "plumbing",
+    "cost estimate"
+  ]
+}

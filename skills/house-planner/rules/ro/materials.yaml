@@ -1,0 +1,121 @@
+# Bill of materials and labour for the shell (la roșu), and unit prices for the detailed estimate page.
+# Prices in lei INCLUDING VAT (21%), as a private owner pays them; found online in 2026 (source and date per item),
+# indicative — replace them with real offers. Quantities come from the drawings, consumptions and labour
+# norms are usual values for small houses (assumptions, marked); the structural engineer sizes the real elements.
+
+currency: RON                        # of the prices and day rates below
+exchange_rate: 5.35                  # units of it for 1 of costs.yaml's currency (EUR); assumed, set it to the day's rate
+
+labour:                              # assumed (lei per person-day)
+  skilled_day: 450               # mason, carpenter, steel fixer, roofer
+  unskilled_day: 280             # helper
+  finishing_skilled_share: 0.6       # finishing crews (grey / white / turnkey): 60 % tradesmen
+
+prices:                              # unit price, lei incl. VAT
+  concrete_c16:   { unit: m³, price: 470, source: "Evobeton / Class Beton / Global Beton lists 2026: 327–382 lei/m³ excl. VAT at the plant; + VAT + ~20 km transport (estimate)", url: "https://classbeton.ro/wp-content/uploads/2026/03/Lista-preturi-2026-CLASS-BETON.pdf" }
+  concrete_c20:   { unit: m³, price: 490, source: "same lists, C20/25 ~10–20 lei/m³ more", url: "https://evobeton.ro/pretbeton" }
+  pump:           { unit: pour, price: 800, source: "estimate (concrete pump per pour, not found online)" }
+  rebar:          { unit: kg, price: 5.5, source: "BST500 bars 5.1–5.8 lei/kg incl. VAT (pret-online.ro, 2026)", url: "https://pret-online.ro/produs/otel-beton-bst500-12-mm-bara-12-m/" }
+  mesh:           { unit: m², price: 10.4, source: "welded mesh 6/150/150, 2×6 m sheet ~124 lei incl. VAT (pret-online.ro, 2026)", url: "https://pret-online.ro/produs/plasa-sudata-6x150x150x2000x6000-mm/" }
+  wire:           { unit: kg, price: 12, source: "binding wire, estimate" }
+  ballast:        { unit: m³, price: 90, source: "estimate, delivered (no 2026 price found online)" }
+  xps100:         { unit: m², price: 68, source: "XPS 300 100 mm, Hornbach 2026: 68.17 lei/m²", url: "https://www.hornbach.ro/c/materiale-de-constructii/termoizolatii/polistiren-extrudat/S14873/" }
+  pe_foil:        { unit: m², price: 1.5, source: "PE foil 0.06 mm, Hornbach 2026 (~2.80 lei per metre of 2 m)" }
+  bitumen_dpc:    { unit: m², price: 25, source: "bitumen damp-proof membrane, estimate" }
+  formwork_board: { unit: m³, price: 1050, source: "boards, Gater Brașov (Râșnov) 2026: 1050 lei/m³", url: "https://jonitimber.ro/" }
+  block25:        { unit: pc, price: 12.7, source: "Porotherm 25 N+F 375×250×238: 11.70–14.48 lei/pc incl. VAT (Cipcosmar, Dedeman, Redcon1, Mathaus, 2026)", url: "https://www.dedeman.ro/ro/caramida-interior/-exterior-porotherm-25-nut-si-feder-375-x-250-x-238-mm/p/6033410" }
+  block115:       { unit: pc, price: 11.3, source: "Porotherm 500×238×115, Hornbach 2026: 11.30 lei/pc", url: "https://www.hornbach.ro/p/caramida-porotherm-500x238x115-mm/8608743/" }
+  mortar_bag:     { unit: bag 40 kg, price: 39, source: "Multibat masonry mortar 40 kg, Hornbach 2026: 38.99 lei", url: "https://www.hornbach.ro/c/materiale-de-constructii/constructii-la-rosu/ciment-mortare-mase-spaclu-adezivi/S14831/f/Marca=MULTIBAT" }
+  lintel:         { unit: m, price: 55, source: "Porotherm prefabricated lintel, per metre of one piece, estimate" }
+  timber_beams:   { unit: m³, price: 1300, source: "softwood beams and rafters at the sawmill, Gater Brașov (Râșnov) 2026: 1300 lei/m³", url: "https://jonitimber.ro/" }
+  timber_battens: { unit: m³, price: 1350, source: "battens 30×50, Universlemn Brașov: 1350 lei/m³ incl. VAT" }
+  timber_boards:  { unit: m³, price: 1050, source: "boards (soffit, fascia), Gater Brașov 2026: 1050 lei/m³", url: "https://jonitimber.ro/" }
+  timber_treat:   { unit: m³ timber, price: 150, source: "fire / insect treatment of the roof timber, estimate" }
+  fixings_wood:   { unit: share, price: 0.05, source: "nails, brackets, anchors: 5 % of the timber, estimate" }
+  sheet_click:    { unit: m², price: 60, source: "Wetterbest Click 0.5 mm: 54–78 lei/m² incl. VAT (Unimat, Bilmax 2026)", url: "https://www.unimat.ro/cumpara/tabla-click-wetterbest-mat-0-50mm-6348" }
+  sheet_trim:     { unit: m, price: 40, source: "ridge / hip caps, valley, eave drip flashing, estimate" }
+  sheet_fix:      { unit: m², price: 3, source: "clips and screws, estimate" }
+  membrane:       { unit: m², price: 4.9, source: "breathable roof membrane 135 g, Hornbach 2026: 4.93 lei/m²", url: "https://www.hornbach.ro/p/folie-anticondens-difuzie-precit-135-g-75-mp/5821066/" }
+  gutter:         { unit: m, price: 30, source: "metal gutter Ø125 15.65 lei/m (Hornbach 2026) + hooks, corners, ends (estimate)" }
+  downpipe:       { unit: m, price: 30, source: "metal downpipe Ø100 ~28 lei/m (Hornbach 2026) + elbows (estimate)" }
+  excavator:      { unit: day, price: 1500, source: "excavator with driver, estimate" }
+  compactor:      { unit: day, price: 250, source: "plate compactor hire, estimate" }
+  # timber frame and timber ground floor on pads (plasterboard inside, local team, on pads)
+  timber_c24:     { unit: m³, price: 2400, source: "C24 kiln-dried planed structural timber: Lemn Depo 2026 2050–2300 lei/m³ (+ transport, estimate)", url: "https://lemn-depo.ro/elemente-structurale-c24/" }
+  osb12:          { unit: m², price: 25.4, source: "OSB 3 12 mm 2500×1250, Hornbach / Dedeman 2026: 25.39 lei/m²", url: "https://www.dedeman.ro/ro/osb-3-12-x-2500-x-1250-mm/p/4007526" }
+  osb22:          { unit: m², price: 48, source: "OSB 3 22 mm tongue and groove floor board, estimate (~2 × the 12 mm price)" }
+  wool100:        { unit: m², price: 26, source: "glass wool roll 100 mm λ 0.035, Hornbach 2026: 25.79 lei/m²", url: "https://www.hornbach.ro/p/vata-minerala-de-sticla-knauf-insulation-lrr-035u-6300x1200x100-mm/5574488/" }
+  wool150:        { unit: m², price: 39, source: "glass wool 150 mm: pro rata from the 100 mm roll (estimate)" }
+  wool200:        { unit: m², price: 52, source: "glass wool 200 mm: pro rata from the 100 mm roll (estimate)" }
+  gypsum125:      { unit: m², price: 14.8, source: "Rigips RB 12.5 mm 1200×2600, Dedeman: 14.81 lei/m²", url: "https://www.dedeman.ro/ro/placa-gips-carton-tip-a-rigips-rb-12-5-x-1200-x-2600-mm/p/5006976" }
+  gypsum_h2:      { unit: m², price: 22, source: "moisture-resistant plasterboard 12.5 mm (wet rooms), estimate" }
+  drywall_sundry: { unit: m², price: 5, source: "screws, joint tape, filler per m² of board, estimate" }
+  vapour_barrier: { unit: m², price: 3, source: "vapour control foil, estimate" }
+  cement_board:   { unit: m², price: 70, source: "cement board 12.5 mm under tiles on a timber floor, estimate" }
+  decking:        { unit: m², price: 110, source: "treated pine decking boards for the porch, estimate" }
+  skirting_board: { unit: m², price: 60, source: "ventilated plinth round the crawl space: fibre-cement board on battens, vents, rodent mesh (estimate)" }
+  connectors:     { unit: share, price: 0.08, source: "angle brackets, hold-downs, anchor bolts, nails and screws: 8 % of the framing timber (estimate)" }
+  auger:          { unit: day, price: 900, source: "mini excavator / auger with driver for the pad holes, estimate" }
+
+shell:                                # consumptions and dimensions assumed for the bill of the shell
+  footing: { width_m: 0.50, height_m: 0.70 }        # plain concrete C16/20, base ~1.0 m below ground
+  plinth:  { width_m: 0.30, height_m: 0.60, rebar_kg_m: 4.6 }   # RC C20/25, 4Ø12 + Ø6/15
+  trench:  { width_m: 0.60, depth_m: 1.00 }
+  structural_inner_share: 0.40        # share of the interior walls that are 25 cm and stand on footings
+  slab:    { ballast_m: 0.20, compaction: 1.25, concrete_m: 0.10, mesh_overlap: 1.15 }
+  wall25:  { blocks_m2: 10.67, mortar_bags_m2: 1.0, waste: 1.05 }   # 375×238 face + 12 mm bed joint
+  wall115: { blocks_m2: 8.0, mortar_bags_m2: 0.4, waste: 1.05 }
+  tie_columns: { per_corner: 1, per_junction: 1, extra: 4, section_m: 0.25, rebar_kg_m: 4.6 }
+  ring_beam: { section_m: 0.25, rebar_kg_m: 4.6, lintel_extra: 0.10 }
+  formwork_reuse: 3                   # boards used three times
+  roof:
+    rafter: { b: 0.08, h: 0.16, spacing_m: 0.85, waste: 1.10 }
+    plate: { b: 0.15, h: 0.15 }       # wall plate on the ring beam
+    hip:   { b: 0.10, h: 0.20 }       # ridge, hips and valleys
+    collar_share: 0.15                # collar ties, as a share of the rafter timber
+    counter_batten: { b: 0.025, h: 0.05 }
+    batten: { b: 0.03, h: 0.05, spacing_m: 0.35 }
+    soffit_board_m: 0.02              # soffit boards under the eaves, as deep as the eave
+    porch_post: { b: 0.18, h: 0.18, height_m: 2.6 }
+    porch_beam: { b: 0.18, h: 0.18 }
+    sheet_waste: 1.08
+    membrane_overlap: 1.10
+    downpipe_every_m: 10              # one downpipe per this many metres of gutter
+
+timber:                               # timber frame (2D walls on site) and the timber ground floor on pads
+  stud_spacing_m: 0.625
+  stud_extra: 1.30                    # corners, openings, junctions
+  ext_stud: { b: 0.05, h: 0.15 }
+  int_stud: { b: 0.05, h: 0.10 }
+  bearing_int_share: 0.40             # interior walls carrying the ceiling: 5×15 studs
+  header: { b: 0.05, h: 0.20, extra_m: 0.30 }
+  pads: { line_spacing_m: 3.0, pad_spacing_m: 2.0, footing: [0.6, 0.6, 0.3], pier: [0.3, 0.3, 1.2], rebar_kg: 8, formed_m: 0.6 }  # pier cast against the soil below ~−0.2
+  ground_beam: { b: 0.10, h: 0.20 }   # two 5×20 nailed together on the pads
+  joist: { b: 0.05, h: 0.20, spacing_m: 0.5 }
+  deck_joist: { b: 0.05, h: 0.15, spacing_m: 0.5 }
+  skirting_h_m: 0.6
+  wet_floor_m2_share: 0.28            # tiled floors on cement board (bath, WC, kitchen, technical room)
+norms:                                # person-days per unit and the share of tradesmen in them
+  frame_ext:     { per: m² wall, days: 0.15, skilled: 0.8 }   # studs, plates, headers, OSB, membranes (~2–3× faster than brick)
+  frame_int:     { per: m² wall, days: 0.10, skilled: 0.8 }
+  wool_fill:     { per: m², days: 0.03, skilled: 0.3 }
+  drywall:       { per: m² board, days: 0.10, skilled: 0.7 }  # fixing and jointing, ready for the skim coat
+  floor_platform: { per: m², days: 0.15, skilled: 0.8 }       # ground beams, joists, insulation, membranes, OSB (a crew of 3: ~20 m²/day)
+  pad_dig:       { per: pad, days: 0.30, skilled: 0.0 }
+  deck:          { per: m², days: 0.30, skilled: 0.8 }
+  skirting:      { per: m², days: 0.20, skilled: 0.6 }
+  trench_finish: { per: m³, days: 0.10, skilled: 0.0 }
+  footing_pour:  { per: m³, days: 0.50, skilled: 0.3 }
+  formwork:      { per: m², days: 0.30, skilled: 0.7 }
+  rebar_fix:     { per: kg, days: 0.020, skilled: 0.8 }
+  rc_pour:       { per: m³, days: 1.00, skilled: 0.4 }
+  ballast_lay:   { per: m³, days: 0.15, skilled: 0.0 }
+  sheet_lay:     { per: m², days: 0.02, skilled: 0.5 }      # XPS, foil, mesh
+  slab_pour:     { per: m³, days: 0.60, skilled: 0.5 }
+  dpc_lay:       { per: m², days: 0.05, skilled: 0.5 }
+  wall25_lay:    { per: m², days: 0.45, skilled: 0.5 }      # a mason and a helper, ~4.5 m² a day
+  wall115_lay:   { per: m², days: 0.25, skilled: 0.5 }
+  lintel_set:    { per: m, days: 0.05, skilled: 0.5 }
+  carpentry:     { per: m² roof, days: 0.15, skilled: 0.8 }  # structure, battens, soffit
+  roofing:       { per: m², days: 0.06, skilled: 0.8 }      # membrane and click sheet
+  gutters:       { per: m, days: 0.10, skilled: 0.8 }

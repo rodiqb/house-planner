@@ -1,0 +1,14 @@
+# Foundations of small houses in Romania — what the plans and the cost estimate assume.
+# The structural engineer sizes them from the geotechnical study (mandatory for the permit).
+
+frost_depth:
+  rule: "Foundation base below the frost depth (STAS 6054-77 map) and at least ~0.20 m into the good bearing layer."
+  prahova_m: null        # read from the STAS 6054-77 map / the geotechnical study; not confirmed here
+  note: >
+    For the hills of Prahova the frost depth is usually quoted around 0.8–1.0 m (not verified); the geotechnical
+    study gives the value for the plot. Raft foundations that do not reach the frost depth need a special design
+    (frost-protected shallow foundation) and are not the usual choice — strip footings are assumed.
+
+assumed:
+  type: strip footings under the exterior and structural walls, RC plinth, ground slab on insulation
+  depth_m: 1.0           # below finished ground, for the cost estimate only

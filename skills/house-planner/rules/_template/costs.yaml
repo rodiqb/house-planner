@@ -1,0 +1,70 @@
+# Unit prices by element, materials + labour, tax included, to COMPARE variants. Used only when every price is filled in: see rules/README.md › Prices.
+# The stage ids are fixed (they order the report); name them as people do in the place. `labour` = share of the price that is labour.
+source: { act: null, url: null, retrieved: null, status: null }
+
+currency: null
+year: null
+range_per_m2: { low: null, high: null }     # published turnkey price per built m²; enough for a rough total while the prices below are missing
+
+stages:
+  - id: rosu
+    name: { en: "Shell" }
+    includes: { en: "foundation, walls, floors, roof with covering, chimney" }
+  - id: gri
+    name: { en: "Closed and insulated" }
+    includes: { en: "+ windows and exterior doors, facade, insulation, pipes and wiring, plaster, screeds" }
+  - id: alb
+    name: { en: "Painted" }
+    includes: { en: "+ skim coat and paint" }
+  - id: cheie
+    name: { en: "Turnkey, simple finishes" }
+    includes: { en: "+ floors, tiles, interior doors, stairs, fixtures, boiler, radiators, lights" }
+
+not_included:
+  en: [kitchen furniture and appliances, loose furniture, fence and landscaping, utility connections, design and permit fees]
+
+rates:
+  foundation_ground_slab: { unit: m² footprint, price: null, labour: 0.35, stage: rosu }
+  ext_wall: { unit: m² net wall, price: null, labour: 0.35, stage: rosu }
+  int_wall: { unit: m² wall, price: null, labour: 0.4, stage: rosu }
+  slab: { unit: m² floor, price: null, labour: 0.35, stage: rosu }
+  timber_floor: { unit: m² floor, price: null, labour: 0.4, stage: rosu }
+  roof: { unit: m² roof surface, price: null, labour: 0.35, stage: rosu }
+  chimney: { unit: piece, price: null, labour: 0.3, stage: rosu }
+  chimney_extra_level: { unit: level, price: null, labour: 0.3, stage: rosu }
+  windows: { unit: m² window, price: null, labour: 0.2, stage: gri }
+  roof_window: { unit: piece, price: null, labour: 0.2, stage: gri }
+  ext_door: { unit: piece, price: null, labour: 0.15, stage: gri }
+  facade_insulation: { unit: m² facade, price: null, labour: 0.45, stage: gri }
+  ceiling_cold_roof: { unit: m² ceiling, price: null, labour: 0.4, stage: gri }
+  attic_insulation: { unit: m² sloped ceiling, price: null, labour: 0.45, stage: gri }
+  installations_rough: { unit: m² usable, price: null, labour: 0.45, stage: gri }
+  plaster_screed: { unit: m² usable, price: null, labour: 0.55, stage: gri }
+  porch_terrace: { unit: m², price: null, labour: 0.4, stage: gri }
+  porch_railing: { unit: m, price: null, labour: 0.45, stage: gri }
+  terrace_roof: { unit: m² roof, price: null, labour: 0.35, stage: gri }
+  skim_paint: { unit: m² usable, price: null, labour: 0.6, stage: alb }
+  floors: { unit: m² floor, price: null, labour: 0.3, stage: cheie }
+  tiles: { unit: m² tiled, price: null, labour: 0.5, stage: cheie }
+  int_door: { unit: piece, price: null, labour: 0.2, stage: cheie }
+  sliding_door: { unit: piece, price: null, labour: 0.25, stage: cheie }
+  stairs: { unit: piece, price: null, labour: 0.4, stage: cheie }
+  installations_final: { unit: m² usable, price: null, labour: 0.35, stage: cheie }
+  boiler: { unit: piece, price: null, labour: 0.2, stage: cheie }
+  bathroom_fixtures: { unit: piece, price: null, labour: 0.2, stage: cheie }
+  wc_fixtures: { unit: piece, price: null, labour: 0.2, stage: cheie }
+  shower_fixtures: { unit: piece, price: null, labour: 0.2, stage: cheie }
+  site_and_misc: { unit: share, price: 0.06, labour: 0.5 }          # share added to each stage
+
+# Working days for one team of 3-4, assumed; the same for every place until something better is known.
+durations:
+  foundation: { base: 10, per_m2_footprint: 0.05 }
+  walls: { per_m2_wall: 0.083 }
+  slab: { base: 8, wait: 14 }
+  roof: { base: 8, per_m2_roof: 0.033 }
+  windows_doors: { base: 4 }
+  installations_rough: { base: 12, per_m2_usable: 0.1 }
+  plaster_screed: { per_m2_usable: 0.17 }
+  facade: { per_m2_facade: 0.04 }
+  finishes: { per_m2_usable: 0.2 }
+  stairs_attic: { base: 10 }
