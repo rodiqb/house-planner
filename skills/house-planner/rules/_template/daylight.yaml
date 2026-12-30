@@ -1,0 +1,7 @@
+# Window area / floor area, as fractions (1/8 = 0.125). Used only when complete. Where the rule is written otherwise (daylight factor), leave the file out
+# and tell the owner that a designer has to check it.
+source: { act: null, url: null, retrieved: null, status: null }
+
+window_to_floor:
+  habitable: { min: null, good: null }
+  kitchen: habitable

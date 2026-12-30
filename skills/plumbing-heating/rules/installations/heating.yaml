@@ -1,0 +1,40 @@
+# Starting values for a room-by-room heat loss (scripts/houseplan/heatloss.py). Usual figures for sketches, not a standard: replace them
+# with the building's own. Romania: SR 1907-1 and the national annex of SR EN 12831 give the official temperatures.
+
+outside_design_c:                    # conventional winter temperature by climate zone, SR 1907-1 (V: from the newer SR EN 12831 annex; not
+                                     # checked in the standards' text); read the town's zone there. For any
+                                     # other place look up its own design temperature, and keep the source
+  ro: { I: -12, II: -15, III: -18, IV: -21, V: -25 }
+inside_c: { room: 20, bathroom: 22, stairwell: 12 }       # a closed stairwell can stay cooler than the flats
+air_changes_per_hour: { room: 0.5, bathroom: 1.0, stairwell: 0.7 }
+orientation_factor: { north_ne_nw: 1.05, other: 1.0 }     # the coldest night has no sun: nothing is taken off the sunny sides
+unheated_neighbour_b: { attic: 0.9, closed_garage: 0.5 }  # share of the outside temperature difference
+heating_up_margin: 1.10                                   # after a night setback; not needed where the low limit is wanted
+
+u_values_w_m2k:
+  masonry_bare: 1.4                  # ~25-30 cm brick, plastered
+  masonry_10_cm_eps: 0.33
+  window_triple: 1.0
+  glazed_door: 1.1
+  roof_20_cm_wool: 0.20
+  slab_insulated_10_cm: 0.29
+  inner_wall_to_stairwell: 1.8
+  flat_entrance_door: 1.8
+  attic_hatch: 2.0
+  ground_floor_equivalent: 0.35      # small insulated slab on the ground, used with FG1 and the yearly mean temperature
+
+radiators:
+  under_window: at least ~60% of the window's width
+  above_finished_floor_cm: 12        # a robot vacuum passes; 10 is the usual minimum for the air
+  valve_space_beside_cm: 10
+  length_step_mm: 100
+  common_types: [T22, T33, T11]      # check what the shops really stock: T21 and some T33 sizes are rarely there
+
+underfloor:
+  flow_return_c: [35, 30]            # coldest day
+  surface_max_c: { room: 29, bathroom: 33 }               # EN 1264
+  insulation_r_min_m2k_w: 1.25       # EN 1264, on the ground or above an unheated room
+  spacing_cm: { usual: 15, small_or_cold_rooms: 10 }
+  loop_max_m: 90                     # 16 mm pipe
+  screed_over_pipe_cm: { usual: 4.5, thin_with_additive_and_fibres: 4 }
+  covering_r_max_m2k_w: 0.10         # wood or laminate, and only if made for underfloor heating

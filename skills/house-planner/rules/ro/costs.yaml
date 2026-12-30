@@ -1,0 +1,87 @@
+# Indicative unit costs for Romania, 2026, EUR incl. VAT, materials + labour.
+# Calibrated so a simple brick house comes out at ~400–500 €/m² built for the shell
+# ("la roșu": foundation, walls, floors, roof) — the middle of the ranges published in 2026
+# (sources below). They are for COMPARING variants; replace with local quotes for real budgets.
+#
+# Sources (2026): cotidianul.ro, sigromid-construct.ro, smartpret.ro, gandul.ro, nordisk-grup.ro,
+# materiale.online — published ranges differ widely (shell 350–1,000 €/m²).
+#
+# labour = share of the price that is labour (assumption, typical for small contractors; own work lowers it).
+
+currency: EUR
+year: 2026
+
+# Construction stages as used on the Romanian market. Each stage includes the previous ones.
+# Contractors draw the lines differently — always ask what a "la gri" / "la alb" quote includes.
+stages:
+  - id: rosu
+    name: { en: "Shell (la roșu)", ro: "La roșu" }
+    includes: { en: "site setup, foundation and ground slab, walls, floor slab, roof with covering, chimney",
+                ro: "organizare de șantier, fundație și placă, pereți, planșeu, acoperiș cu învelitoare, coș de fum" }
+  - id: gri
+    name: { en: "Grey (la gri)", ro: "La gri" }
+    includes: { en: "+ windows and exterior doors, facade insulation and render, roof/attic insulation, installation pipes and wiring, interior plaster, screeds, porch and terrace floors",
+                ro: "+ ferestre și uși exterioare, termoizolație și tencuială decorativă la fațadă, izolație sub acoperiș, trasee de instalații, tencuieli interioare, șape, pardoseala prispei și a terasei" }
+  - id: alb
+    name: { en: "White (la alb)", ro: "La alb" }
+    includes: { en: "+ skim coat and white paint on walls and ceilings",
+                ro: "+ glet și vopsea lavabilă albă pe pereți și tavane" }
+  - id: cheie
+    name: { en: "Turnkey (la cheie, simple finishes)", ro: "La cheie (finisaje simple)" }
+    includes: { en: "+ floors, floor and wall tiles, interior doors, stairs, sanitary fixtures, boiler, radiators, sockets and light fittings",
+                ro: "+ parchet, gresie și faianță, uși interioare, scara, obiecte sanitare, centrala, caloriferele, prizele și corpurile de iluminat" }
+
+not_included:
+  en: [kitchen furniture and appliances, loose furniture, fence and landscaping, utility connections, design and permit fees, demolition of C2]
+  ro: [mobilier de bucătărie și electrocasnice, mobilier, gard și amenajări exterioare, branșamente, proiect și avize, demolarea C2]
+
+rates:
+  # --- la roșu
+  foundation_ground_slab: { unit: m² footprint, price: 140, labour: 0.35, stage: rosu, note: "strip footings down to ~1.0 m (below the frost depth, rules/ro/foundations.yaml), plinth, ground slab with insulation" }
+  ext_wall: { unit: m² net wall, price: 70, labour: 0.35, stage: rosu, note: "25 cm brick, confined masonry (tie columns, ring beams)" }
+  int_wall: { unit: m² wall, price: 40, labour: 0.40, stage: rosu, note: "mix of 25 cm structural and 10–12 cm partitions" }
+  slab: { unit: m² floor, price: 90, labour: 0.35, stage: rosu, note: "reinforced concrete floor over the ground floor (P+M)" }
+  timber_floor: { unit: m² floor, price: 60, labour: 0.40, stage: rosu, note: "exposed planed timber joists ~8×20 cm at ~50 cm, boards, acoustic layer, OSB; RC ring beam at floor level" }
+  roof: { unit: m² roof surface, price: 60, labour: 0.35, stage: rosu, note: "timber structure, click metal sheet, membrane, gutters, soffits" }
+  chimney: { unit: piece, price: 1500, labour: 0.30, stage: rosu, note: "prefab insulated chimney" }
+  chimney_extra_level: { unit: level, price: 300, labour: 0.30, stage: rosu }
+  # --- la gri
+  windows: { unit: m² window, price: 110, labour: 0.20, stage: gri, note: "coloured PVC made by the owner (market ~220 €/m²)" }
+  roof_window: { unit: piece, price: 450, labour: 0.20, stage: gri, note: "roof window ~78×118 cm with flashing, installed" }
+  ext_door: { unit: piece, price: 700, labour: 0.15, stage: gri }
+  facade_insulation: { unit: m² facade, price: 40, labour: 0.45, stage: gri, note: "EPS 12 cm, adhesive, mesh, decorative render" }
+  ceiling_cold_roof: { unit: m² ceiling, price: 45, labour: 0.40, stage: gri, note: "timber ceiling, 25 cm mineral wool, plasterboard (P only)" }
+  attic_insulation: { unit: m² sloped ceiling, price: 40, labour: 0.45, stage: gri, note: "mineral wool between/under rafters, vapour barrier, plasterboard" }
+  installations_rough: { unit: m² usable, price: 60, labour: 0.45, stage: gri, note: "wiring, water and sewer pipes, heating pipes, gas" }
+  plaster_screed: { unit: m² usable, price: 42, labour: 0.55, stage: gri, note: "gypsum or lime-cement plaster, screed over the floor insulation" }
+  porch_terrace: { unit: m², price: 90, labour: 0.40, stage: gri, note: "floor and timber posts (porch roof counted in roof)" }
+  porch_railing: { unit: m, price: 70, labour: 0.45, stage: gri, note: "timber railing ~0.9 m high (rails, balusters), oiled; assumed, to confirm with a carpenter" }
+  terrace_roof: { unit: m² roof, price: 45, labour: 0.35, stage: gri, note: "lean-to: rafters on a beam, metal sheet, translucent strip" }
+  # --- la alb
+  skim_paint: { unit: m² usable, price: 25, labour: 0.60, stage: alb, note: "skim coat and white emulsion on walls and ceilings" }
+  # --- la cheie (simple finishes, upgraded later)
+  floors: { unit: m² floor, price: 20, labour: 0.30, stage: cheie, note: "laminate with skirting in dry rooms" }
+  tiles: { unit: m² tiled, price: 38, labour: 0.50, stage: cheie, note: "floor tiles (wet rooms, kitchen, hall, technical room) and wall tiles to 2.10 m in sanitary rooms, kitchen splashback" }
+  int_door: { unit: piece, price: 160, labour: 0.20, stage: cheie }
+  sliding_door: { unit: piece, price: 400, labour: 0.25, stage: cheie }
+  stairs: { unit: piece, price: 2500, labour: 0.40, stage: cheie, note: "timber stair to the attic" }
+  installations_final: { unit: m² usable, price: 25, labour: 0.35, stage: cheie, note: "radiators, sockets and switches, light fittings" }
+  boiler: { unit: piece, price: 1800, labour: 0.20, stage: cheie, note: "gas condensing boiler, installed" }
+  bathroom_fixtures: { unit: piece, price: 1400, labour: 0.20, stage: cheie, note: "bathtub, WC, washbasin, taps, accessories" }
+  wc_fixtures: { unit: piece, price: 450, labour: 0.20, stage: cheie }
+  shower_fixtures: { unit: piece, price: 900, labour: 0.20, stage: cheie }
+  # --- spread over all stages in proportion to their cost
+  site_and_misc: { unit: share, price: 0.06, labour: 0.50, note: "site setup, scaffolding, waste, small items" }
+
+# Rough durations (working days, one team of 3–4) — for comparing variants, not a schedule.
+durations:
+  foundation: { base: 10, per_m2_footprint: 0.05 }
+  walls: { per_m2_wall: 0.083 }          # ~12 m² of wall per day
+  slab: { base: 8, wait: 14 }            # pour, then wait before loading
+  roof: { base: 8, per_m2_roof: 0.033 }
+  windows_doors: { base: 4 }
+  installations_rough: { base: 12, per_m2_usable: 0.1 }
+  plaster_screed: { per_m2_usable: 0.17 }
+  facade: { per_m2_facade: 0.04 }
+  finishes: { per_m2_usable: 0.2 }       # 30% skim and paint (la alb), 70% the rest (la cheie)
+  stairs_attic: { base: 10 }             # stair, attic insulation and linings (P+M only)

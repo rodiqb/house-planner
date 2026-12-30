@@ -1,0 +1,58 @@
+# Interior stairs in dwellings — NP 057-02 "Normativ privind proiectarea clădirilor de locuințe",
+# §3.2.(A).6 "Siguranța cu privire la deplasarea pe scări". Stairs and ramps in detail: NP 063-02.
+# Source text: https://migs.ro/wp-content/uploads/2021/12/NP-057-2002-Normativ-privind-proiectarea-cla%CC%86dirilor-de-locuint%CC%A6e.pdf
+# Retrieved 2026-10-14.
+
+source:
+  act: "NP 057-02, §3.2.(A).6"
+  retrieved: 2026-10-14
+
+blondel_cm: [62, 64]            # 2h + l (h = riser, l = going/tread depth)
+no_lift_riser_max_cm: 16        # note: in dwellings without a lift, size steps for people with walking difficulties
+no_lift_going_min_cm: 30        # recommended 15×32 or 16×30
+steps_per_flight_max: 18        # general case (16 for walking difficulties, 10 recommended)
+steps_per_flight_min: 3
+same_steps_per_flight: true     # equal risers and goings on the walking line
+width_min_m:
+  main_max_2_levels: 0.95
+  secondary: 0.90
+  walking_difficulties: 1.00
+landing_width_min: equal to the widest flight it joins   # NP 063-02
+headroom_min_m:
+  main: 2.00                    # measured perpendicular from the nosing on the walking line; also under the stair
+  attic_not_escape: 1.90        # secondary stairs to roof space / attic / basement that are not escape routes
+handrail:
+  balustrade_height_m: 0.90
+  handrail_diameter_cm: [4, 5]
+  no_climbing: true             # balustrade must not allow children to climb or pass through
+gap_to_wall_max_cm: 6           # beyond this, protect against a foot or cane slipping into the gap
+lighting_lux: [50, 75]
+
+design_defaults:                # what the generator aims for (comfortable, not just minimal)
+  riser_cm: 16.1                # 18 risers for ~2.90 m floor-to-floor
+  going_cm: 30
+  width_m: 0.95
+  prefer: [quarter-turn with landing, half-turn with landing]   # straight runs only with an intermediate landing
+  start_from: entrance hall     # reachable without crossing the living room
+
+# Winders ("trepte balansate" / "trepte în evantai") — NP 063-02, as summarised in Romanian design notes
+# (am-dabija.ro, kapal.ro, suspendate.eu, course notes). Check against the full NP 063 text before final design.
+winders:
+  walking_line_from_inner_handrail_m:
+    width_under_1_0: 0.50       # stairs narrower than 1.00 m
+    width_over_1_0: 0.60
+  narrow_end_min_cm: 12         # measured at the most advanced obstacle (the inner post or newel)
+  wide_end_max: going + 20 cm
+  equal_goings_on_walking_line: true
+  balance_over_several_steps: true   # spread the turn over the steps before and after the corner, not 3 pure triangles
+  prefer_at: bottom of the stair     # a fall on the first steps is shorter; arriving upstairs on winders is the worst place
+  notes: >
+    A quarter turn with 3 winders saves roughly one going on each leg (~0.3 m) and ~0.6 m² compared with a square
+    landing, but the inner side becomes unusable (steps narrower than 12–15 cm) and it costs more to make in timber
+    or concrete. Use it when a landing does not fit.
+
+stair_types:                     # comparison used when choosing the stair for small houses with an attic
+  straight:          { footprint_m2: [2.9, 3.4], comfort: low, cost: low,    note: needs an intermediate landing if > 18 steps; long run }
+  quarter_landing:   { footprint_m2: [3.2, 3.6], comfort: good, cost: medium, note: default; landing to rest; simple carpentry }
+  quarter_winders:   { footprint_m2: [2.6, 3.0], comfort: fair, cost: medium, note: when a landing does not fit; winders at the bottom }
+  half_turn_landing: { footprint_m2: [4.5, 6.7], comfort: best, cost: high,  note: needs ~2 m clear width; arrives back above its start }

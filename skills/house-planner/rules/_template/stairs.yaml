@@ -1,0 +1,9 @@
+# Interior stairs of a dwelling. Single values may be missing: they are then listed as "not checked" (some places have no 2h + l rule for a home).
+source: { act: null, url: null, retrieved: null, status: null }
+
+blondel_cm: null              # [least, most] for 2 × riser + going
+no_lift_riser_max_cm: null    # highest riser in a house without a lift
+no_lift_going_min_cm: null    # shortest going
+steps_per_flight_max: null
+width_min_m: { main_max_2_levels: null }
+headroom_min_m: { main: null }

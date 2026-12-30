@@ -1,0 +1,91 @@
+# Minimum requirements for dwellings — Romanian Housing Law no. 114/1996 (Legea locuinței), Annex 1
+# ("Exigențe minimale pentru locuințe"). Full original text: sources/housing_law_114_1996_annex_1.ro.txt
+# Check the consolidated version on legislatie.just.ro and confirm with the architect that it applies
+# (detached house, new construction).
+
+source:
+  act: "Law no. 114/1996 (Legea locuinței), Annex 1"
+  url: "https://legeaz.net/legea-114-1996-locuintei/anexa-nr-1"
+  version_seen: "consolidated 2011"
+  retrieved: 2026-10-14
+
+# A. Minimum requirements — every dwelling must have:
+required_functions:
+  - free individual access to the living space
+  - a space for rest
+  - a space for preparing food
+  - a sanitary room
+  - access to electricity and drinking water, controlled disposal of waste water and household waste
+
+# B. Minimum areas, m², by number of occupants.
+# "bedrooms_total" = the area of ALL bedrooms together, not of each one.
+# "rooms" = habitable rooms (living room + bedrooms).
+min_areas_by_persons:
+  #     rooms  living  bedrooms_total  dining  kitchen  sanitary  storage  usable  built
+  1: { rooms: 1, living: 18.0, bedrooms_total: 0.0,  dining: 2.5, kitchen: 5.0, sanitary: 4.5, storage: 2.0, usable: 37.0,  built: 58.0 }
+  2: { rooms: 2, living: 18.0, bedrooms_total: 12.0, dining: 3.0, kitchen: 5.0, sanitary: 4.5, storage: 2.0, usable: 52.0,  built: 81.0 }
+  3: { rooms: 3, living: 18.0, bedrooms_total: 22.0, dining: 3.0, kitchen: 5.5, sanitary: 6.5, storage: 2.5, usable: 66.0,  built: 102.0 }
+  4: { rooms: 3, living: 19.0, bedrooms_total: 24.0, dining: 3.5, kitchen: 5.5, sanitary: 6.5, storage: 3.5, usable: 74.0,  built: 115.0 }
+  5: { rooms: 4, living: 20.0, bedrooms_total: 34.0, dining: 3.5, kitchen: 6.0, sanitary: 7.5, storage: 4.0, usable: 87.0,  built: 135.0 }
+  6: { rooms: 4, living: 21.0, bedrooms_total: 36.0, dining: 4.5, kitchen: 6.0, sanitary: 7.5, storage: 4.5, usable: 93.0,  built: 144.0 }
+  7: { rooms: 5, living: 22.0, bedrooms_total: 46.0, dining: 5.0, kitchen: 6.5, sanitary: 9.0, storage: 5.0, usable: 107.0, built: 166.0 }
+  8: { rooms: 5, living: 22.0, bedrooms_total: 48.0, dining: 6.0, kitchen: 6.5, sanitary: 9.0, storage: 5.5, usable: 110.0, built: 171.0 }
+
+area_notes:
+  - In a one-room dwelling the living room includes the sleeping area.
+  - The dining space may be part of the kitchen or the living room.
+  - Built areas may vary by up to 10% depending on the site.
+  - "Usable area = sum of room areas without walls: living room, bedrooms, bathrooms, WC, shower, kitchen, storage, internal circulation."
+  - "NOT included in usable area: balconies, loggias, door thresholds, openings up to 1.00 m wide, radiator niches, stoves and boilers (0.50 m² each when heating with stoves). In duplex dwellings, the stair flight (without landings) is excluded."
+  - "Habitable area = living room + bedrooms."
+  - "Built area per dwelling in table B includes a share of common parts of apartment buildings (stairwell, laundry, etc.); for a detached house the built area naturally comes out lower — the architect confirms whether the built minimum applies."
+
+bathtub_in_main_bathroom: true          # table C lists one; owners often prefer a shower (house.yaml › sanitary.bathtub: false)
+washing_machine_space: true
+
+dimensions:
+  min_clear_height_m: 2.55            # habitable rooms
+  attic_min_volume_m3_per_person: 15  # attics, mezzanines, niches — instead of the 2.55 m height
+  min_corridor_width_m: 1.20          # corridors and entrance hall inside the dwelling
+
+# C. Minimum sanitary rooms by number of habitable rooms
+sanitary_rooms_by_rooms:
+  1: { bath: 1, shower: 0, wc: 0 }
+  2: { bath: 1, shower: 0, wc: 0 }
+  3: { bath: 1, shower: 0, wc: 1 }
+  4: { bath: 1, shower: 1, wc: 0 }
+  5: { bath: 2, shower: 0, wc: 0 }
+
+# D. Minimum fittings of sanitary rooms
+sanitary_fixtures:
+  bath:   [bathtub, WC pan, large washbasin, large shelf, large mirror, towel rail, soap holder, toilet roll holder, coat hook, floor drain]
+  shower: [shower tray, WC pan, small washbasin, small shelf, small mirror, towel rail, soap holder, toilet roll holder, coat hook, floor drain]
+  wc:     [WC pan, small washbasin, small shelf, small mirror, towel rail, soap holder, toilet roll holder]
+
+sanitary_notes:
+  - The main bathroom must allow a wheelchair user access to the bathtub.
+  - The bathroom must have space for a washing machine.
+  - Sanitary rooms are ventilated directly (window) or through a ventilation duct.
+  - The sanitary room is inside the dwelling if water supply and sewerage are available.
+
+# E. Kitchen
+kitchen:
+  fixtures: [sink with bowl and drainer]
+  required_space: [ventilation duct, space for a fridge, space for a worktop]
+
+# F. Minimum electrical installation per room
+electrical_min:
+  bedroom:      { ceiling_light: 1, switch: 1, socket: 2 }
+  living_room:  { ceiling_light: 1, switch: 1, socket: 3 }
+  kitchen:      { wall_light: 1, switch: 1, socket: 1, earthed_socket: 1 }
+  bath:         { wall_light: 1, switch: 1, earthed_socket: 1 }   # the socket is mounted outside the bathroom
+  shower:       { wall_light: 1 }
+  wc:           { wall_light: 1, switch: 1 }
+electrical_notes:
+  - A switch and a light in every storage and circulation space.
+  - Every dwelling has a doorbell.
+
+rural:
+  - In rural areas the minimum sanitary and kitchen fittings may be completed over time, as the dwelling is connected to utilities or to its own water supply and waste water system.
+
+# G. (common spaces in multi-dwelling buildings) — not applicable to a detached house; omitted.

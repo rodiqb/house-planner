@@ -1,0 +1,12 @@
+# Least sizes of dwellings. Single values may be missing: they are then listed as "not checked".
+source: { act: null, url: null, retrieved: null, status: null }
+
+min_areas_by_persons: {}      # <people>: { living: , bedrooms_total: , dining: , kitchen: , sanitary: , storage: , usable: }   m²
+sanitary_rooms_by_rooms: {}   # <living rooms + bedrooms>: { bath: , shower: , wc: }
+bathtub_in_main_bathroom: false     # true only where a rule asks for a bathtub
+washing_machine_space: false        # true only where a rule asks for the space
+
+dimensions:
+  min_clear_height_m: null
+  min_corridor_width_m: null
+  attic_min_volume_m3_per_person: null

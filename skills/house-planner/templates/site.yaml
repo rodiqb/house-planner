@@ -1,0 +1,44 @@
+# Template for houses/<house>/site.yaml — the plot and its urban planning rules.
+# Copy the coordinates from the plot plan (convert to metres) and verify them:
+# computed edge lengths and area must match the document.
+
+crs: null                      # coordinate system, e.g. "Stereo 70 (EPSG:3844)"                                          [north]
+slope: null                    # flat / gentle / steep                    [slope]
+location:
+  town: null                   #                                          [location]
+  village: null
+  county: null
+origin: { E: null, N: null }   # SW corner of the lot's bounding box
+area_m2: null                  # from the extract                         [plot_plan]
+land_use:                      #                                          [land_use]
+  built_yard_m2: null          # "curți-construcții"
+  arable_m2: null
+  built_yard_assumed_until_m: null   # if the split isn't known: distance from the street
+
+# Boundary points in local coordinates (m): x = E - E0, y = N - N0
+boundary: []                   # - { id: 1, x: 0.0, y: 0.0 }
+
+neighbors: []                  # - { edge: [1, 2], parcel: "...", note: "..." }   [neighbours] [street]
+
+existing_buildings: []         # - { id: C1, use: ..., status: existing|to demolish|demolished,
+                               #     count_in_pot: true|false, area_doc_m2: ..., polygon: [...] }
+                               #                                          [existing_buildings]
+
+urban_rules:                   # from the urbanism certificate; otherwise provisional, with source
+  status: provisional          # provisional | certificate                [urbanism_certificate] [pug]
+  source: null
+  access_edge: null            # [id1, id2] street-side edge              [street]
+  setback_street_m: null       # also a generator parameter (--street-setback)   [setbacks]
+  setback_rear_m: null
+  setback_sides_m:
+    with_windows: null         # from the plot's papers, else the place's boundaries.yaml
+    without_windows: null
+  min_distance_between_buildings_m: null
+  pot_max: null
+  cut_max: null
+  height_regimes_allowed: []
+  cornice_height_max_m: null
+  attic_max_share_of_built: null
+  green_min_share: null
+  fence: null
+  roofing_forbidden: []

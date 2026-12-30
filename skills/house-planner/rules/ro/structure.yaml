@@ -1,0 +1,51 @@
+# Structural good practice for small masonry houses in Romania (brick, confined masonry) — what the plans
+# should respect so the structural engineer does not have to move rooms later. NOT a substitute for the
+# structural design (P100-1/2013 seismic code, CR 6-2013 masonry code, signed by a licensed engineer).
+#
+# Sources: P100-1/2013 (seismic design, regularity in plan and elevation); CR 6-2013 masonry code (confined
+# masonry: tie columns and ring beams) — official texts from MDLPA; CR 6-2006 provisions as quoted in
+# R. Florin's thesis (academia.edu) for tie-column positions; HG 353/2014 annex (ag = 0.35 g for Ploiești).
+# Retrieved 2026-10-15. The engineer reads the plot's ag value from the P100-1/2013 map.
+
+seismic:
+  zone_note: "Prahova lies in the Vrancea-dominated high-seismicity area; Ploiești is listed at ag = 0.35 g (HG 353/2014)."
+  ag_of_the_plot: null              # to be read from the P100-1/2013 map by the engineer
+  consequence: >
+    High seismicity: confined masonry (brick walls framed by reinforced concrete tie columns and ring beams),
+    regular plan, walls continuous from the foundation up, no heavy walls standing on the slab alone.
+
+principles:
+  - id: walls_continuous
+    text: >
+      Load-bearing (structural) walls run continuously from the foundation to the roof: exterior walls and the
+      attic knee walls stand on the ground-floor walls ("zid pe zid"). This is what builders mean by wall on wall —
+      not mandatory for every partition, but it is the norm for structural masonry walls.
+  - id: attic_partitions_light
+    text: >
+      Attic partitions that do not stand on a wall below are light (plasterboard on metal studs or timber), so
+      they load the slab like furniture. Masonry partitions upstairs only where a wall exists below.
+  - id: wet_rooms_stacked
+    text: >
+      Sanitary rooms upstairs over or next to the ones downstairs: one drain stack, shorter pipes (cheaper and
+      fewer leaks). Same for the chimney: one straight flue from the ground floor through the roof.
+  - id: transverse_walls
+    text: >
+      Walls across the house (here east–west) at regular spacing tie the long walls together and carry the slab;
+      keep them roughly every 4–6 m and aligned on both floors.
+  - id: tie_columns
+    text: >
+      Tie columns (stâlpișori) at the corners, at wall intersections, at the free ends of walls and on both sides of
+      openings larger than ~2.5 m² (CR 6-2006 wording; check CR 6-2013); ring beams (centuri) at every floor and at
+      the top of the knee walls.
+  - id: openings
+    text: >
+      Openings away from corners (keep a solid pier of masonry next to each corner), similar window positions on the
+      floors above and below where possible, and no long runs of glazing that cut a wall in two.
+  - id: regularity
+    text: >
+      Compact rectangular plan, centre of mass close to centre of stiffness; avoid an upper floor that is offset or
+      overhangs the lower one (irregularity in elevation under P100-1/2013).
+
+checks:
+  transverse_wall_spacing_max_m: 6.0     # assumption for this plan stage; the engineer decides
+  big_opening_m2: 2.5                    # openings this large need tie columns on both sides

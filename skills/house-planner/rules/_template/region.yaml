@@ -1,0 +1,7 @@
+# The words of a place. Copy to houses/_rules/<place>/ and fill in; every line is optional.
+name: null
+currency: null           # EUR, USD, GBP ...
+coordinates: null        # which paper has the plot's coordinates, and in which system
+
+texts: {}                # English wording of local terms in the checks: coverage, floor_ratio, roof_water
+labels: {}               # by language: {<language>: {<key>: text}}; keys as in scripts/houseplan/i18n.py, and "report.<key>" as in report.py

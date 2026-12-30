@@ -1,0 +1,367 @@
+# Standard questions for a new house.
+#
+# Ask them before generating variants, ONE AT A TIME, in the order below, each with a short explanation
+# of why it matters. Where there is a recommended option, say which one and why. If the answer can be
+# read from documents (land registry extract, planning certificate, local plan), read it there and only ask for
+# confirmation. Translate the question into the owner's language when asking (house.yaml › language).
+#
+# Fields:
+#   id        — short identifier
+#   ask       — the question as asked
+#   why       — why it matters (told to the owner briefly)
+#   options   — typical answers (the owner may answer anything else)
+#   default   — what to assume if the owner doesn't know yet (marked as an assumption)
+#   stored_in — where the answer is recorded: house.yaml / site.yaml and field path
+#   needs     — document it can be read from (see documents.md)
+
+groups:
+
+# ---------------------------------------------------------------------------
+- id: project
+  title: Project and priorities
+  questions:
+    - id: persons
+      ask: How many people will live in the house? Do you want variants for several cases (e.g. 3 and 4 people)?
+      why: Housing law 114/1996 sets minimum room areas by number of occupants.
+      stored_in: house.yaml › scenarios.persons
+
+    - id: levels
+      ask: Which height options should we compare — ground floor only, ground floor + attic, ground floor + upper floor?
+      why: Changes the footprint, the cost (an upper floor costs ~15–20% more than an attic) and the build time.
+      options: [ground floor only, ground floor + attic (1–2 rooms upstairs), ground floor + upper floor]
+      stored_in: house.yaml › scenarios.levels
+
+    - id: stair_type
+      ask: >
+        If there is an attic or upper floor — which stair do you prefer, where should it start, and may the space
+        under it be used (storage, or even part of a bathroom)?
+      why: >
+        The stair takes 3–7 m² on each level and decides how the attic is organised. The place's rules
+        set the minimums (stairs.yaml); comfort and cost differ by type (rules/ro/stairs.yaml › stair_types compares them).
+      options: [quarter turn with landing, quarter turn with winders, half turn (U) with landing, straight with landing]
+      default: quarter turn with landing, starting from the entrance hall
+      skip_if: ground floor only
+      stored_in: house.yaml › stairs
+
+    - id: priorities
+      ask: What matters most, in order — material cost, labour, construction time, comfort, looks?
+      why: Decides between solutions when they conflict (e.g. cheap vs. fast).
+      default: material cost, labour, time; no big compromises on comfort or looks
+      stored_in: house.yaml › goals
+
+    - id: finishes
+      ask: Will finishes be cheap at first and upgraded over time, or final from the start?
+      why: The design can make later upgrades easy while keeping the initial cost low.
+      default: cheap at first with a neat look; upgraded later by the owner
+      stored_in: house.yaml › finishes
+
+    - id: own_resources
+      ask: Can you do part of the work cheaply yourselves — windows, joinery, installations, own labour?
+      why: Changes the cost estimate and can make otherwise expensive solutions affordable (e.g. large custom windows).
+      stored_in: house.yaml › own_resources
+
+    - id: budget
+      ask: Do you have a rough budget or a target completion date?
+      why: Lets us drop variants that don't fit the budget or the timeline right away.
+      stored_in: house.yaml › budget
+
+    - id: currency
+      ask: In which currency should the costs be? Are houses there quoted in the same currency as the shops use?
+      why: The estimate is in one currency; a second one with an exchange rate is used only where shops and houses differ.
+      stored_in: houses/_rules/<place>/costs.yaml, materials.yaml
+
+    - id: shops
+      ask: >
+        Which two or three shops or sites do you buy building materials from? Does a builder you know have current day rates?
+      why: >
+        Prices come from there, each with its link and date. Labour prices are searched online otherwise (not older than about a year, two sources).
+        Without prices the drawings and checks still work, only the costs are missing (rules/README.md › Prices).
+      stored_in: houses/_rules/<place>/costs.yaml, materials.yaml
+
+    - id: architect_review
+      ask: Will the plans be reviewed by a licensed architect?
+      why: The generated plans are working sketches; a building permit needs a signed design. Always say so.
+      default: yes
+      stored_in: house.yaml › notes
+
+# ---------------------------------------------------------------------------
+- id: site
+  title: The plot
+  questions:
+    - id: plot_plan
+      ask: Do you have the plot plan with coordinates (the annex of the land registry extract or the site plan)?
+      why: The coordinates give an exact, to-scale plot. Edge lengths and area are checked automatically.
+      needs: land_registry_extract
+      stored_in: site.yaml › boundary, area_m2
+
+    - id: location
+      ask: In which country and town or village is the plot? What is the address?
+      why: It decides which rules, prices and language apply. A place without a folder of rules is added first (rules/README.md).
+      stored_in: house.yaml › id, rules; site.yaml › location
+
+    - id: north
+      ask: Is the drawing oriented with north up?
+      why: Orientation decides where the living rooms, terrace and large windows go.
+      default: yes, for a cadastral plan with coordinates
+      stored_in: site.yaml › crs
+
+    - id: street
+      ask: On which side of the plot is the street (the access)?
+      why: The street setback, the gate and the front of the house depend on it.
+      stored_in: site.yaml › urban_rules.access_edge
+
+    - id: slope
+      ask: Is the plot flat or sloping? If sloping, towards which side and roughly how much?
+      why: Changes the foundation and its cost, the ground floor level and how the building height is measured.
+      options: [flat or nearly flat, gentle slope (under ~1.5 m), steep slope]
+      stored_in: site.yaml › slope
+
+    - id: existing_buildings
+      ask: What buildings are on the plot? Do they stay, get demolished or are they already gone? Were they removed from the land registry?
+      why: Buildings that stay (or still appear in the land registry) count towards the ground coverage. Demolition needs a demolition permit.
+      needs: land_registry_extract
+      stored_in: site.yaml › existing_buildings[].status, count_in_pot
+
+    - id: land_use
+      ask: Is the whole plot building land, or is a part of it agricultural? Where is the line?
+      why: Building on agricultural land usually needs a change of use, or is not allowed.
+      default: the street-side part, where existing buildings stand (to verify at the cadastre office)
+      needs: cadastral_file
+      stored_in: site.yaml › land_use
+
+    - id: utilities
+      ask: Which utilities are available at the plot — water, sewer, gas, electricity? If missing, will there be a well or a septic tank?
+      why: Wells and septic tanks need minimum distances and take up space; gas decides the heating.
+      stored_in: house.yaml › utilities
+
+    - id: neighbours
+      ask: Are neighbouring houses or outbuildings attached to or very close to the boundary? On which sides?
+      why: Affects fire safety distances, shading and where windows can go.
+      needs: land_registry_extract, photos
+      stored_in: site.yaml › neighbors
+
+# ---------------------------------------------------------------------------
+- id: urbanism
+  title: Urban planning rules
+  questions:
+    - id: urbanism_certificate
+      ask: Do you have the authority's written answer on what may be built on the plot (planning certificate, zoning letter; in Romania certificat de urbanism)? If not, when will you request it?
+      why: It officially sets ground coverage, setbacks and distances. Without it we work with assumed values.
+      options: [we have it, we'll request it now, we'll request it later]
+      needs: urbanism_certificate
+      stored_in: site.yaml › urban_rules.status, source
+
+    - id: pug
+      ask: (Search the authority's website first.) Are the local plan and its building rules available?
+      why: They give the zone, ground coverage, floor area ratio, heights and setbacks.
+      default: if missing, ask the planning office; values of a neighbouring town with the same kind of zone only as a marked assumption
+      needs: pug_rlu
+      stored_in: houses/_rules/<country>/<town>/; site.yaml › urban_rules
+
+    - id: setbacks
+      ask: (If not in the documents.) Can you find out the required street setback and side distances from the local authority?
+      why: On narrow plots a few metres of setback decide the house size. It is a parameter of the generator.
+      default: the stricter value from the reference regulation, also checking the looser one
+      stored_in: site.yaml › urban_rules.setback_street_m
+
+    - id: setback_measured_to
+      ask: >
+        How are the distances measured — the street setback to the wall, to the foundation (a porch on it counts), or to
+        the roof edge? Is there also a minimum distance from the roof edge (eave and gutter) to a side boundary?
+      why: >
+        Near a boundary the eave can decide the house width: with 1 m to the wall and 0.6 m to the gutter, a 0.8 m eave
+        does not fit. The eave depth is chosen first (protection of the walls), then the width that is left for the house.
+      default: setbacks to the foundation (porch included); roof edge at least inside the plot
+      stored_in: site.yaml › urban_rules.eave_to_boundary_min_m, gutter_projection_m; variant › roof.eaves_by_side
+
+    - id: zonal_guide
+      ask: Is there an architecture guide for the area (e.g. a design guide for rural houses)? Do we follow it as a rule or only as an aesthetic recommendation?
+      why: Such guides can be stricter than the rules, and are often not mandatory.
+      default: aesthetic recommendation only; the rules are the authority's
+      stored_in: house.yaml › rules
+
+# ---------------------------------------------------------------------------
+- id: placement
+  title: Where the house sits on the plot
+  questions:
+    - id: preferred_area
+      ask: In which part of the plot do you want the house (e.g. where an old building stood)?
+      why: Sets the starting position; the rest is computed from the rules.
+      stored_in: house.yaml › placement.near
+
+    - id: detached
+      ask: Do you want the house free on all sides, so you can walk around it?
+      why: Otherwise it can be built against a neighbour (party wall), gaining width.
+      default: yes
+      stored_in: house.yaml › placement.detached
+
+    - id: neighbour_distances
+      ask: For each neighbour — do you want the minimum legal distance? Is frosted glass only acceptable on that side?
+      why: "The law usually asks for more where the wall has windows with a view (boundaries.yaml). Eaves and roof water practically need ~1 m."
+      default: ~1 m on the side without view windows
+      stored_in: house.yaml › placement.<side>_distance_m, <side>_view_windows
+
+    - id: driveway
+      ask: Does a driveway to the back yard need to stay free? On which side and how wide?
+      why: A 3 m clear driveway along the whole length reduces the possible house width.
+      stored_in: house.yaml › placement.<side>_clear_m
+
+    - id: street_frontage
+      ask: >
+        On the street fence: where are the utility meters (gas, water, electricity), where should the vehicle gate go
+        and how wide, and where the pedestrian gate?
+      why: >
+        Meters fix the gate positions; the gate and the house decide whether a car can turn in and reach the parking
+        spot or the back yard. The skill simulates the car's swept path (rules in scripts/houseplan/vehicle.py).
+      stored_in: site.yaml › street_frontage
+
+    - id: parking
+      ask: Where will you park and how many cars? Do you want a garage or a carport?
+      why: Takes space on the plot and, if roofed, counts towards ground coverage.
+      options: [in front near the street, at the back, garage/carport]
+      stored_in: house.yaml › parking
+
+    - id: entrance
+      ask: Where do you enter the house — from the street side or from the side?
+      why: Decides the plan layout (hall, living room, kitchen) and where the porch goes.
+      stored_in: house.yaml › entrances.main
+
+    - id: terrace
+      ask: Do you want a covered terrace? Where (south, west), how large, how many people at the table?
+      why: A covered terrace counts towards ground coverage; its position decides where the kitchen goes.
+      default: at the back, facing south, 14–18 m²
+      stored_in: house.yaml › required_spaces.covered_terrace
+
+    - id: footprint_shape
+      ask: Must the house be a simple rectangle, or is an L-shape acceptable (e.g. narrower at the back)?
+      why: >
+        A rectangle is the cheapest (simple foundation and roof). On a lot that narrows, an L-shape can keep the
+        clearances or allow a deeper street setback, at the cost of extra corners and a more complex roof.
+      options: [rectangle only, L-shape acceptable]
+      default: rectangle; L-shape only if the plot requires it
+      stored_in: house.yaml › placement.shape
+
+# ---------------------------------------------------------------------------
+- id: look_construction
+  title: Look and construction
+  questions:
+    - id: look
+      ask: What look do you want at the front of the house and at the back? What should it NOT look like?
+      why: Determines the porch, posts, front windows and the roof as seen from the street.
+      options: [traditional for the area (describe it), modern, traditional front / modern back]
+      stored_in: house.yaml › look
+
+    - id: porch_extent
+      ask: If there is a porch — only at the entrance, or along the whole front? May it pass in front of a bedroom?
+      why: >
+        A long porch looks more traditional but costs more and darkens the windows under it; a bedroom window
+        under the porch is fine only if the room has another window (checked against the place's daylight ratios).
+      default: along the front; bedroom windows under it only if the room has a second window
+      stored_in: house.yaml › look.porch
+
+    - id: roof
+      ask: Which roof shape do you prefer? How deep should the eaves be?
+      why: With an attic, a hipped roof gives much less space than a gabled one. Deep eaves protect the walls but cost more.
+      options: [hipped, gabled, gabled with clipped ends (half-hip), designer's choice by cost]
+      default: eaves at least 80 cm
+      stored_in: house.yaml › construction.roof.shape, eaves_min_m
+
+    - id: roof_covering
+      ask: Which roof covering — ceramic tiles, flat metal sheet, tile-profile sheet, shingles? Which colour? A specific product?
+      why: The weight of the covering changes the roof structure; some local plans forbid certain types.
+      stored_in: house.yaml › construction.roof.covering
+
+    - id: walls
+      ask: What are the walls made of — brick, aerated concrete, timber? Can the attic be timber-framed?
+      why: Affects cost, speed and wall thickness (hence usable area).
+      stored_in: house.yaml › construction.walls, attic
+
+    - id: insulation
+      ask: How are the walls insulated — EPS, mineral wool, thick insulating brick?
+      why: Differences in cost, fire and moisture behaviour, and build time.
+      options: [EPS, mineral wool, insulating brick, compare them]
+      stored_in: house.yaml › construction.wall_insulation
+
+    - id: windows
+      ask: Window material and colour? Do you want them large? How high should the top (lintel) be?
+      why: Large, tall windows give plenty of light; the lintel height affects the structure and the room height.
+      default: coloured PVC; top at least 2.20 m above the floor
+      stored_in: house.yaml › construction.windows
+
+    - id: heating
+      ask: How will you heat the house — gas boiler, heat pump, something else?
+      why: Decides the size and position of the technical room (exterior wall, flue, ventilation).
+      options: [gas boiler, heat pump, gas now and heat pump later]
+      stored_in: house.yaml › heating
+
+    - id: fireplace
+      ask: Do you want a fireplace or a stove with a visible fire? (The chimney must be planned from the start.)
+      why: A chimney only fits well when designed in — it passes through the floor and roof, with safety distances to timber.
+      stored_in: house.yaml › fireplace
+
+    - id: tech_room_access
+      ask: Should the technical room open from inside the house, or only from outside (e.g. from the terrace or the driveway)?
+      why: >
+        An outside door frees the wall of the interior door for cupboards on both sides and keeps the boiler apart
+        from the living space; but if the washing machine is there, laundry means going outside.
+      options: [from inside, from outside only]
+      stored_in: house.yaml › required_spaces.technical_room.access
+
+    - id: attic_access
+      ask: Do you want a hatch with a folding ladder to the roof space (pod)? In the house or on the terrace? A specific product?
+      why: >
+        The roof space is useful for storage and for inspecting the roof; the hatch needs a flat ceiling, room for the
+        unfolded ladder below it and a ceiling height the ladder fits (e.g. up to 2.80 m).
+      default: insulated hatch in a hall or corridor ceiling
+      stored_in: house.yaml › attic_hatch
+
+# ---------------------------------------------------------------------------
+- id: interior
+  title: Interior layout
+  questions:
+    - id: sanitary_rooms
+      ask: >
+        Bathroom with a bathtub or a walk-in shower? Do you need a shower on the ground floor (e.g. for older
+        people)? Is one room with shower, WC and washbasin enough, or do you want a separate WC?
+      why: >
+        Some places prescribe the sanitary rooms by the number of rooms (housing.yaml; Romania asks for a bathroom and a WC in
+        a dwelling with 3 rooms). Many owners prefer a walk-in shower and a single sanitary
+        room; deviations are flagged for the architect, not hidden.
+      options: [bathtub, walk-in shower, both]
+      default: bathroom on the ground floor; second sanitary room as the law requires
+      stored_in: house.yaml › sanitary
+
+    - id: sanitary_size
+      ask: Should the sanitary rooms be kept close to the least area allowed (housing.yaml), if there is one, or more generous?
+      why: Sanitary rooms are the most expensive square metres (tiles, fittings, pipes); oversizing them costs a lot.
+      default: close to the minimum
+      stored_in: house.yaml › sanitary.area_target
+
+    - id: washer
+      ask: Where should the washing machine go — bathroom, technical room, or elsewhere? Also a dryer?
+      why: Some rules ask for the space in the bathroom; the technical room works too and makes the bathroom smaller.
+      options: [bathroom, technical room]
+      stored_in: house.yaml › sanitary.washer_in
+    - id: kitchen
+      ask: Where do you want the kitchen (e.g. next to the terrace)? Open to the living room or separable with a door (normal or sliding)?
+      why: Decides the main axis of the plan and where the plumbing is grouped.
+      stored_in: house.yaml › required_spaces.kitchen
+
+    - id: dishwasher
+      ask: Do you want a dishwasher? (Also confirm the tall fridge, oven under the hob or in a column, and the hood.)
+      why: >
+        A dishwasher needs 45 or 60 cm next to the sink; deciding it now fixes the worktop runs. The plan shows sink,
+        dishwasher, oven, hob, hood, fridge and the dining table from the start.
+      options: [yes, no, later (leave the space)]
+      default: optional
+      stored_in: house.yaml › kitchen.dishwasher
+
+    - id: extra_rooms
+      ask: Do you want any other rooms — study, pantry, laundry, walk-in closet, second bathroom, guest room?
+      why: Every extra room adds area and cost; some can be combined.
+      stored_in: house.yaml › required_spaces
+
+    - id: accessibility
+      ask: Will an elderly or reduced-mobility person live in or often visit the house? Is a ground-floor bedroom and bathroom needed?
+      why: Changes the attic variants (bedroom downstairs) and door widths.
+      stored_in: house.yaml › accessibility

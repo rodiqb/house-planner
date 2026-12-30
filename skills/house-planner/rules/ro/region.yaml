@@ -1,0 +1,30 @@
+# Romania: the words of the place, for the checks, drawings and reports. The rules themselves are in the files next to this one.
+name: Romania
+currency: EUR            # house prices are usually quoted in euro; materials.yaml also has lei
+coordinates: "Stereo 70 (EPSG:3844), in the annex of the land registry extract"
+
+texts:                   # English wording of local terms in the checks
+  coverage: "POT (ground coverage: body + porch + terrace)"
+  floor_ratio: "CUT (all floors / plot)"
+  roof_water: "roof water must fall on the owner's land (Civil Code art. 611)"
+
+labels:                  # by language; the keys are those of scripts/houseplan/i18n.py and, with "report.", of report.py
+  en:
+    site_sub: "Area {area} m² · Stereo 70 coordinates from the land registry extract"
+    grp.law: "Housing law 114/1996"
+    grp.civil: "Civil Code (windows)"
+    grp.stairs: "Stairs (NP 057-02)"
+    grp.light: "Daylight (NP 057-02)"
+    report.pot: POT
+    report.cut: CUT
+    report.grey: grey
+    report.grey_cost: "Cost to grey (la gri)"
+    report.provisional: "Provisional until the urbanism certificate"
+  ro:
+    site_sub: "Suprafață {area} m² · coordonate Stereo 70 din extrasul CF"
+    grp.law: "Legea 114/1996"
+    grp.civil: "Codul civil (ferestre)"
+    grp.stairs: "Scara (NP 057-02)"
+    grp.light: "Lumină naturală (NP 057-02)"
+    report.pot: POT
+    report.cut: CUT

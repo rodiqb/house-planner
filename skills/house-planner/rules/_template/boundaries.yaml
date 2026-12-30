@@ -1,0 +1,6 @@
+# Distances to neighbours that apply unless the plot's own papers say otherwise.
+source: { act: null, url: null, retrieved: null, status: null }
+
+min_distance_to_boundary_m: null
+window_view_parallel_min_m: null     # least distance of a window with a view; also the default side setback
+notes: []

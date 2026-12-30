@@ -1,0 +1,133 @@
+# Architecture guide for fitting into the local character of rural areas — sub-Carpathian Prahova
+# ("Ghid de arhitectură pentru încadrarea în specificul local din mediul rural — zona Prahova subcarpatică",
+# Romanian Order of Architects, Rural Group). The guide is not distributed here; read it on the Order's site (84 pages, 112 MB):
+# https://oar.archi/wp-content/uploads/2021/02/ghid_de_arhitectura_zona_prahova_subcarpatica_pdf_1594973505.pdf
+# Guides for other areas: https://oar.archi/buna-practica/ghiduri-de-arhitectura
+#
+# Only the rules relevant to a NEW, SMALL HOUSE (< 120 m² built = "small size", category A).
+# The guide gives RECOMMENDATIONS; what is mandatory is set by the PUG and the urbanism certificate.
+# Treat as aesthetic guidance unless the owner or the certificate says otherwise.
+# "p" = page in the PDF.
+
+applies_to:
+  # The guide applies to all villages of 55 communes (p8): the guide has the list.
+  building_class: "A — new small buildings (< 120 m²)"
+
+# ---------------------------------------------------------------------------
+# 1. Numeric rules (checkable)
+# ---------------------------------------------------------------------------
+urban:                                  # §3.5 A, p33
+  pot_max: 0.15                         # ground footprint / lot area
+  cut_max: 0.40                         # all floors / lot area
+  footprint_max_rect_m: [8, 12]         # the footprint must fit in an 8 × 12 m rectangle
+  foisor_max_rect_m: [3, 4]             # exception: max. 2 "foișor" (raised porch) on the long sides, each within 3 × 4 m
+  foisor_max_count: 2
+  setback_street_min_m: 5               # the front strip is planted
+  setback_rear_min_m: 10                # the rear strip is planted
+  street_alignment: false               # building on the street line is not recommended
+  eave_height_max_m: 6                  # from ground level on the downhill side
+  ridge_height_max_m: 11                # from ground level on the downhill side
+  height_regimes_allowed:               # p33: D+P+E (sloping), P+E+M, S+P+M (flat), S+P+E
+    - P
+    - P+M
+    - D+P+E
+    - P+E+M
+    - S+P+M
+    - S+P+E
+  existing_buildings_count_in_pot: true # p79: buildings not demolished add to POT and CUT
+  no_building_on_agricultural_intravilan: true   # p30: no building on arable / hayfield / orchard land
+
+pot_definition: >                       # p79, Law 350/2001
+  The ground footprint includes everything built at ground level except UNCOVERED terraces,
+  platforms and access steps. A covered terrace most likely counts (the guide lists it among
+  "outbuildings", p78) — to confirm with the architect.
+
+cut_excludes:                           # p79
+  - basements with clear height up to 1.80 m
+  - technical spaces
+  - balconies, loggias, open uncovered terraces
+  - non-usable roof spaces
+
+roof:                                   # §5.1, p46–51
+  shape: hipped                         # equal pitches, horizontal eaves and ridges
+  gable_allowed: false                  # gabled roofs not recommended (p34, p47)
+  pitch_deg:
+    tile_or_sheet: [30, 40]
+    shingle: [35, 45]
+  eave_overhang_m: [0.80, 1.20]         # eaves at least 80 cm
+  dormers_max_share_of_slope: 0.15
+  roof_openings_max_share_of_slope: 0.20  # dormers + roof windows + panels + chimneys, per slope
+  solar_max_share_of_roof: 0.15
+  coverings_allowed: [reddish ceramic tile, matte standing-seam flat sheet in neutral grey or dark brown, wooden shingle]
+  coverings_forbidden: [profiled sheet imitating tiles or shingles, asbestos cement]
+  mix_coverings: false
+  balconies_terraces: only within the roof volume
+
+volume:                                 # §3.6, p34–35
+  footprint_shape: rectangle            # small offsets allowed
+  ratio_wall_to_roof_height: "3/4"      # ground (or upper) floor height vs roof height
+  upper_not_smaller_than_lower: true
+  porch_post_spacing_to_height: ["2/3", "3/3"]
+
+windows:                                # §5.4, p54–56
+  width_to_height: "2/3"                # vertical windows: width ≈ 2/3 of height
+  large_glazing_max_share_of_facade: 0.30   # and facing the inside of the lot
+  shapes_forbidden: [circle, triangle, rhombus, hexagon]
+  porch_glazing_pane_max_cm: [25, 35]   # "geamlâc" closing a porch
+
+# ---------------------------------------------------------------------------
+# 2. Design principles (followed when generating variants, as recommendations)
+# ---------------------------------------------------------------------------
+siting:
+  - Main facade towards south, south-east or south-west (p16, p32).
+  - Detached building placed freely on the lot, not on the street line (p14, p33).
+  - Several volumes linked by small lower connectors if needed (p32).
+  - The building should not dominate the street view (p30).
+
+form:
+  - Simple volumes, unified composition (p34).
+  - Porch (prispă) along the whole long side or 2/3 of it; optional "foișor" (p34–35).
+  - Porch and foișor may be closed with timber "geamlâc" glazing with small panes (p35).
+  - Attics lit by "cat's eye" or rectangular dormers with 2–3 slopes (p42).
+
+materials:
+  walls: [brick, timber, stone, earth]      # aerated concrete, hollow brick, concrete, drywall not excluded (p53)
+  roof_structure: timber, local carpenters  # metal only for large spans (p50)
+  plinth: [stone, brick, concrete]          # no "rustic" broken-stone cladding (p53)
+  around_house: perimeter apron sloping outwards (p53)
+  joinery: solid or laminated timber; PVC not recommended (p43, p54)
+  joinery_colors: muted brown-grey; white joinery doesn't fit (p54)
+  wall_colors: white, white-grey, white-beige (p57)
+  exterior_finishes_avoid: [ceramic cladding, sheet metal cladding, plastic, broken stone]
+  shading: deep eaves, timber shutters, planting; no exposed exterior roller blinds (p55)
+  gutters: matte sheet metal, not plastic; as few downpipes on facades as possible (p57)
+  insulation: >
+    No polystyrene on exterior walls; vapour-permeable insulation (mineral wool, sheep wool, hemp, cork).
+    Insulating ceilings and floors has a big effect (p72–75).
+  heating: gas, heat pump, solar panels, pellets — all accepted (p73)
+
+outside:                                  # §5.6, p60–62
+  covered_terrace_floor: [timber decking, stone]
+  paving: [stone, brick, timber, gravel, grass]    # no concrete kerbs, no stamped concrete
+  driveway: gravel or grass
+  fence_max_height_m: 1.80
+  fence_to_street: transparent, opaque base max. 60 cm
+  fence_forbidden: [prefabricated metal panels, sheet metal, concrete, polycarbonate, barbed wire]
+  utilities: buried connections; antennas not visible from the street; equipment not facing the street
+
+# ---------------------------------------------------------------------------
+# 3. What the guide says about COST — used when comparing variants
+# ---------------------------------------------------------------------------
+cost_notes:
+  - Under 120 m² built; going from 120 to 250 m² roughly doubles the cost (p30).
+  - Ground + upper floor costs about 15–20% more than the same house with ground + attic (p30).
+  - An attic with a higher knee wall gives almost the same area as the ground floor (p33).
+  - A gabled roof needs more material (reinforced concrete, gable masonry) than a hipped one (p34).
+  - A smaller house also lowers heating and repair costs (p30).
+
+# ---------------------------------------------------------------------------
+# 4. To check with the architect
+# ---------------------------------------------------------------------------
+open_questions:
+  - The guide mentions an approval by an OAR commission on "fitting the local character" (p78). Is it required for a house?
+  - If the commune's PUG has different POT, CUT or setbacks, which apply?

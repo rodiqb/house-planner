@@ -1,0 +1,6 @@
+# Early limits that keep the plan buildable, from local practice or an engineer. Used only when complete; never a structural design.
+source: { act: null, url: null, retrieved: null, status: null }
+
+checks:
+  transverse_wall_spacing_max_m: null
+  big_opening_m2: null

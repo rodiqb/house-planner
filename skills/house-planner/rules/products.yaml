@@ -1,0 +1,15 @@
+# Products referenced by house briefs, with the data the plans need. Check the maker's sheet before ordering.
+
+attic_ladders:
+  fakro_lwt_70x120:
+    name: "FAKRO LWT 70×120 cm (insulated folding loft ladder)"
+    source: "https://www.hornbach.ro/p/scara-pod-mansarda-fakro-lwt-70x120-cm/10452103/ (retrieved 2026-10-15)"
+    opening_m: [0.70, 1.20]          # ceiling opening, width × length
+    room_height_max_m: 2.80
+    steps: 11
+    u_value: 0.51                    # W/m²K
+    load_kg: 160
+    cover_mm: 80
+    price_lei: 2500                  # incl. VAT, 2026
+    ladder_reach_m: 1.6              # ASSUMPTION: horizontal reach of the unfolded ladder from the hatch's hinge side
+    clear_front_m: 0.6               # ASSUMPTION: free floor in front of the bottom step

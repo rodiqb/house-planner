@@ -1,0 +1,45 @@
+# Kitchen layout — fittings and ergonomic distances (general good practice, not a Romanian norm).
+#
+# What stands behind a number:
+#   [law]      Romanian law
+#   [maker]    a manufacturer's own instructions
+#   [guide]    published kitchen guidelines agree, or are close (figures below)
+#   [practice] usual in small European kitchens; no source found that confirms the number: say so when it decides something
+# Romanian law (Law 114/1996 Annex 1, E) only asks for a sink, a ventilation duct, space for a fridge and a worktop.
+
+fittings:                     # furniture types the plan should show in the kitchen
+  sink:        { type: kitchen_sink, required: true }
+  hob:         { type: hob, required: true }
+  oven:        { type: oven, required: true, note: "under the hob or in a tall column" }
+  hood:        { type: hood, required: true, note: "above the hob; ducted to an exterior wall if possible" }
+  fridge:      { type: fridge, required: true, note: "tall fridge-freezer, 60 × 60 cm" }
+  dishwasher:  { type: dishwasher, required: false, note: "optional in general; house.yaml › kitchen.dishwasher makes it required" }
+  dining:      { type: table, required: true, note: "in the kitchen or the living room (Law 114: dining space 3.0–3.5 m² for 3–4 people)" }
+
+distances_m:
+  dishwasher_to_sink_max: 0.6      # [practice] next to the sink (shared water and drain); guidelines: within 0.9
+  hob_side_landing_min: 0.3        # [guide] free worktop or wall gap on each side of the hob; guidelines: 0.30 on one side, 0.38-0.46 on the other
+  hob_to_tall_unit_min: 0.3        # [practice] not right next to the fridge or a tall column
+  hob_to_window_min: 0.3           # [practice] not under a window (curtains, draughts)
+  sink_to_hob_min: 0.6             # [practice] worktop between them (main preparation area)
+  clear_in_front_min: 1.0          # [practice] in front of the worktop runs; guidelines ask more: 1.07-1.22 for one cook, 1.22 or more for two
+  hood_above_hob: true
+
+work_triangle_m: [3.6, 6.6]        # [guide] sink–hob–fridge, sum of the three sides; guidelines: at most 7-7.9, each side 1.2-2.7
+
+appliance_places_cm:               # [practice] width kept in the run of units for freestanding machines
+  washing_machine: 70              # 60 + 5 on each side: it vibrates
+  dishwasher_60: 64                # 60 + 2 on each side
+  worktop_underside_min: 87        # above machines 85 high with their own top; it must not touch them
+filler_at_side_wall_cm:            # between a cabinet and a wall, so that its door opens
+  usual_min: 5                     # [maker] IKEA: https://www.ikea.com/se/en/customer-service/knowledge/articles/c1e96847-f558-469e-9651-c21026bf18c2.html
+  radiator_on_that_wall: the radiator's depth off the wall + a few cm (~15 for a T22 panel)
+worktop_carried: every 60-70 cm by a cabinet or a panel; a machine and a freestanding cooker carry nothing
+around_table_cm: { pass: 80, behind_someone_seated: 100 }     # [practice] guidelines: 81 behind a chair where nobody passes, 91 to walk, 122 to walk
+                                   # behind someone seated
+
+# The guidelines are those of the National Kitchen & Bath Association (USA), read second-hand on 2026-12-30, since the originals were not reachable:
+#   https://www.thewcsupply.com/pages/kitchen-design-guidelines-standard-clearances (5th edition, 2026)
+#   https://www.yahoo.com/lifestyle/kitchen-planning-guidelines-020640989.html (2015, does not name its source)
+#   https://www.designingbuildings.co.uk/wiki/Kitchen_design (work triangle)
+# They are made for larger kitchens; in a small one, tell the owner which of them is not met and what it will feel like.
