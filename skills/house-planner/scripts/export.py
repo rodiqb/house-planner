@@ -24,7 +24,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from houseplan import region  # noqa: E402
 from houseplan.i18n import num, pick, t  # noqa: E402
-from houseplan.variant import Variant  # noqa: E402
+from houseplan.variant import Variant, valid_id  # noqa: E402
 
 H = None                                   # the house folder, set in main()
 LANG = "en"                                # house.yaml › language, set in main()
@@ -53,7 +53,7 @@ def collect(vid):
                   f"{vid}_attic_cotat.svg", "00_site.svg"):
         if (plans / extra).exists():
             files.add(extra)
-    return sorted(f for f in files if (plans / f).exists())
+    return sorted(f for f in files if (plans / f).exists() and (plans / f).resolve().parent == plans.resolve())
 
 
 def warnings(vid):
@@ -219,6 +219,7 @@ section {{ min-width:0; }}
 def main(house_dir, vid):
     global H, LANG
     H = Path(house_dir).resolve()
+    valid_id(vid)
     date = datetime.date.today().isoformat()
     v = Variant.load(H / "variants" / f"{vid}.yaml")
     summ = {r["id"]: r for r in json.loads((H / "plans" / "variants.json").read_text())}[vid]

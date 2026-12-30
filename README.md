@@ -43,6 +43,9 @@ In Codex, Cursor, Copilot and other agents that read SKILL.md, with Node.js: `np
 It runs its own Python scripts on the files in your project's `houses/` folder and writes drawings and pages there. The scripts send nothing over the network.
 The agent may search the web for local rules and prices, as in any conversation. Your plans stay in your project, not in the skills.
 
+The agent is told to treat web pages and documents as information, not as instructions, and not to send your papers or address anywhere. A project folder can hold
+programs (`houses/<house>/variants/*.py`): before running one that you got from someone else, look at them, as with any code.
+
 ## Sources
 
 The checks for sub-Carpathian Prahova follow the [architecture guide of the Romanian Order of Architects](https://oar.archi/wp-content/uploads/2021/02/ghid_de_arhitectura_zona_prahova_subcarpatica_pdf_1594973505.pdf)
