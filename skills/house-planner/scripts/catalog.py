@@ -17,6 +17,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from houseplan import region  # noqa: E402
 from houseplan.i18n import money, num, pick  # noqa: E402
+from houseplan.variant import valid_id  # noqa: E402
 
 H = Path(sys.argv[1]).resolve()
 C = yaml.safe_load((H / "catalog.yaml").read_text(encoding="utf-8"))
@@ -28,7 +29,7 @@ REPORT = C.get("report_url", "variants.html")
 summary = {r["id"]: r for f in ("plans/variants.json", "plans/archive/variants.json")
            if (H / f).exists() for r in json.loads((H / f).read_text())}
 STATUS = {"working": "lucru", "frozen": "inghetata", "archived": "arhivata"}      # CSS classes
-MODELS = [(m["id"], STATUS[m["status"]], m["text"]) for m in C["models"]]
+MODELS = [(valid_id(m["id"]), STATUS[m["status"]], m["text"]) for m in C["models"]]
 LABEL = {"lucru": L("în lucru", "working"), "inghetata": L("înghețată", "frozen"), "arhivata": L("arhivată", "archived")}
 # the variants to go through with the builder and the architect (house.yaml › shortlist)
 STAR = set(house.get("shortlist") or {})
@@ -45,7 +46,8 @@ for vid, status, desc in MODELS:
     # every drawing the model's page shows has to be published next to it
     folder = "archive/" if arch else ""
     for ref in re.findall(r'src="([^"#:]+)"', (H / "plans" / pg).read_text(encoding="utf-8")):
-        files[folder + ref] = folder + ref
+        if "/" not in ref:                      # only files that lie next to the page
+            files[folder + ref] = folder + ref
     r = summary.get(vid)
     facts = ""
     if r and r.get("fits"):
@@ -68,7 +70,8 @@ for vid, status, desc in MODELS:
         folder = "archive/" if arch else ""
         for ref in (f"{vid}_tamplarie.html", f"{vid}_tamplarie.csv", f"{vid}_ground_cotat.svg"):
             if (H / "plans" / (folder + ref)).exists():
-                files[folder + ref] = folder + ref
+                if "/" not in ref:                      # only files that lie next to the page
+                    files[folder + ref] = folder + ref
         link += (f'<a class="go dv" href="{folder}{vid}_ground_cotat.svg">{L("Plan cotat (cote în cm, coduri F/U/UI)", "Dimensioned plan (cm, codes F/U/UI)")} →</a>'
                  f'<a class="go dv" href="{folder}{vid}_tamplarie.html">{L("Tabel de tâmplărie", "Window and door schedule")} →</a>'
                  f'<p class="dxf">{L("DXF pentru arhitect:", "DXF for the architect:")} <code>plans/{folder}{vid}_ground.dxf</code></p>')

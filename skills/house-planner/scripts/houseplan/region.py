@@ -8,6 +8,7 @@ house.yaml › rules names the place: "ro", or "es/andalucia" for a region insid
 A rule that is not there is reported as "not checked"; it is never replaced by another country's number. How to add a place:
 rules/README.md; the files and their keys: rules/_template/.
 """
+import re
 from pathlib import Path
 
 import yaml
@@ -26,6 +27,8 @@ def use(house_dir, house):
     if not place:
         raise SystemExit("house.yaml › rules is empty: name the place (a folder of rules, see rules/README.md), for example `rules: ro`.")
     parts = str(place).strip("/").split("/")
+    if not all(re.fullmatch(r"\w[\w-]*", x) for x in parts):
+        raise SystemExit(f"house.yaml › rules: {place!r} is not a place; write for example `ro` or `es/andalucia`.")
     chain = ["/".join(parts[:n]) for n in range(len(parts), 0, -1)]
     own = Path(house_dir).resolve().parent / "_rules"
     folders = [f for c in chain for f in (own / c, SHIPPED / c) if f.is_dir()]

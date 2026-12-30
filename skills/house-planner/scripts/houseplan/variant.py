@@ -6,6 +6,7 @@ x towards the house's east side, y towards the back of the house. Rooms are inte
 The format is documented in docs/variant_format.md.
 """
 import math
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -16,6 +17,13 @@ from shapely.ops import unary_union
 from .i18n import t, tr
 
 HABITABLE = {"living", "bedroom"}
+
+
+def valid_id(vid):
+    """A variant's ID becomes part of file names, so only plain ones are accepted. Returns it, or stops with a message."""
+    if not isinstance(vid, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", vid):
+        raise SystemExit(f"Variant ID not accepted: {vid!r}. Use letters without accents, digits, - and _.")
+    return vid
 
 
 @dataclass
@@ -93,6 +101,9 @@ class Variant:
     def load(cls, path):
         path = Path(path)
         d = yaml.safe_load(path.read_text(encoding="utf-8"))
+        valid_id(d.get("id"))
+        if not set(d.get("levels") or ()) <= {"ground", "attic"}:
+            raise SystemExit(f"{path.name}: levels can be ground and attic")
         v = cls(d, path)
         for level, items in (d.get("rooms") or {}).items():
             for r in items:

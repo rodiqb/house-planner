@@ -10,7 +10,6 @@ Usage:
 import argparse
 import hashlib
 import json
-import pickle
 import shutil
 import sys
 from pathlib import Path
@@ -22,6 +21,7 @@ from shapely.ops import nearest_points
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from houseplan import checks as CH          # noqa: E402
 from houseplan import region                # noqa: E402
+from houseplan import store                 # noqa: E402
 from houseplan import cost as CO            # noqa: E402
 from houseplan import report as RP          # noqa: E402
 from houseplan.i18n import num, t           # noqa: E402
@@ -350,29 +350,21 @@ def main():
     def cached(vp, out_dir):
         v = Variant.load(vp)
         key = hashlib.sha256(stamp.digest() + vp.read_bytes()).hexdigest()
-        cf = cache_dir / f"{v.id}.pkl"
-        if cf.exists() and not a.no_cache:
-            try:
-                k, r = pickle.loads(cf.read_bytes())
-                if k == key and all((out_dir / f_).exists() for f_ in (r.get("files") or {}).values()):
-                    print(f"{v.id}: unchanged (from the cache)")
-                    return r
-            except Exception:
-                pass
-        gf = cache_dir / f"{v.id}.geo.pkl"
+        cf = cache_dir / f"{v.id}.json"
+        old = None if a.no_cache else store.read(cf, site)
+        if old and old["key"] == key and all((out_dir / f_).exists() for f_ in (old["result"].get("files") or {}).values()):
+            print(f"{v.id}: unchanged (from the cache)")
+            return dict(old["result"], variant=v)
+        gf = cache_dir / f"{v.id}.geo.json"
         code, shape = geo_code.hexdigest(), shape_hash(v)
         geo = {}
-        if gf.exists() and not a.no_cache:
-            try:
-                c_, s_, g_ = pickle.loads(gf.read_bytes())
-                if s_ == shape and (c_ == code or v.data.get("frozen")):
-                    geo = g_
-                    print(f"{v.id}: placement and vehicle runs from the cache")
-            except Exception:
-                pass
+        kept = None if a.no_cache else store.read(gf, site)
+        if kept and kept["shape"] == shape and (kept["code"] == code or v.data.get("frozen")):
+            geo = kept["geo"]
+            print(f"{v.id}: placement and vehicle runs from the cache")
         r = process(v, out_dir, geo)
-        gf.write_bytes(pickle.dumps((code, shape, geo)))
-        cf.write_bytes(pickle.dumps((key, r)))
+        store.write(gf, {"code": code, "shape": shape, "geo": geo})
+        store.write(cf, {"key": key, "result": {k: x for k, x in r.items() if k != "variant"}})
         return r
 
     def page(r, out_dir):
